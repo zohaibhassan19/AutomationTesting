@@ -1,8 +1,9 @@
 describe("Business", () => {
 
   // Creating Random data
-  const randomInsuranceCompany = `${Array.from({ length: 4 }, () => String.fromCharCode(65 + Math.floor(Math.random() * 26))).join("")} Insurance Co.`;
+  const randomInsuranceCompany = `Insurancecmp${Array.from({ length: 3 }, () => String.fromCharCode(65 + Math.floor(Math.random() * 26))).join("")}`;
   const randomArabicTitle = Array.from({ length: 6 }, () =>String.fromCharCode(0x0621 + Math.floor(Math.random() * 28)),).join("");
+  const randomArabicTitle1 = Array.from({ length: 6 }, () =>String.fromCharCode(0x0621 + Math.floor(Math.random() * 28)),).join("");
   const randomEmail = `${Array.from({ length: 3 }, () => String.fromCharCode(97 + Math.floor(Math.random() * 26))).join("")}@example.com`;
   const randomInsuranceUserName = `user_${Array.from({ length: 3 }, () => String.fromCharCode(97 + Math.floor(Math.random() * 26))).join("")}`;
   const randomTradeNumber = Math.floor(Math.random() * 9000000000 + 1000000000,).toString();
@@ -43,23 +44,31 @@ describe("Business", () => {
     cy.get(".MuiPickersDay-today").click();
 
     // Submit form
-    cy.get(".formSubmitBtn > .MuiButtonBase-root").click();
-
-    // =============== Status change & Delete method ========================= //
+    cy.contains(/submit/i).click();
     
-    cy.get("#styled-input").type(randomInsuranceCompany);
-    cy.get(".MuiGrid-root > .text-white").click(); // Click on submit button for search
+    // Edit Form
+    cy.get('.list-page-filter-item > .MuiInputBase-root').type(randomInsuranceCompany);
+    cy.contains(/SUBMIT/i).click() // Click on submit button for search
+    cy.get('.MuiTableBody-root > :nth-child(1) > :nth-child(2)') .click({ multiple: true,force: true });
+    cy.get('[name="secondaryTitle"]').type(randomArabicTitle1);
+    cy.contains(/update/i).click();
 
-     cy.get('.cursor-pointer.font-medium') .click({ multiple: true,force: true });
-      cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
-      cy.contains('Status changed successfully')
+   // =============== Status change & Delete method ========================= //
+    
+    cy.get('.list-page-filter-item > .MuiInputBase-root').type(randomInsuranceCompany);
+    cy.contains(/SUBMIT/i).click() // Click on submit button for search 
 
-     cy.get('.cursor-pointer.font-medium') .click({ multiple: true,force: true });
-      cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
-      cy.contains('Status changed successfully')
+     cy.contains(/active/i) .click({ multiple: true,force: true });
+     cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
+     cy.contains('Status changed successfully')
+
+     cy.contains(/inactive/i) .click({ multiple: true,force: true });
+     cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
+     cy.contains('Status changed successfully')
 
     cy.get(":nth-child(1) > .MuiTableCell-paddingNone > .MuiBox-root > #long-button",).click({ force: true });
     cy.contains("Delete").click({ force: true });
-    cy.get(".MuiDialogActions-root > .MuiButton-contained").click({force: true,});
-  });
+    cy.get('.MuiDialogActions-root > .MuiButton-contained').click({ force: true });
+    cy.contains(/Insurance Company deleted successfully/i)
 });
+})

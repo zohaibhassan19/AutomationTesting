@@ -22,40 +22,40 @@ describe("Stations", () => {
     cy.contains("Station *") .closest(".commonSelect") .find("input") .first() .click({ force: true });
     cy.get('[class*="-option"]') .eq(1) .click({ force: true });
     // Submit form
-    cy.get(".formSubmitBtn > .MuiButtonBase-root") .click();
-
+     cy.contains('button', /Submit/i).click({ force: true });
     // ======================== Edit Bay ================================= //
-
-    cy.get("#styled-input").type(randomName);
-     cy.get(".MuiGrid-root > .text-white").click(); // Click on submit button for search   
+    
+    cy.get('input[placeholder="Title"]',{timeout:20000}).type(randomName);
+     cy.contains('button', /Submit/i).click({ force: true });
      cy.get('.MuiTableBody-root > :nth-child(1) > :nth-child(2)') .click({ multiple: true,force: true });
 
      // Fill form
-    cy.get('[name="title"]').clear() .type(UpdatedName)
+    cy.get('[name="title"]').clear({ force: true }).wait(400) .type(UpdatedName)
     cy.get('[name="secondaryTitle"]').clear() .type(UpdatedArabicName)
     
     cy.contains("Station *") .closest(".commonSelect") .find("input") .first() .click({ force: true });
     cy.get('[class*="-option"]') .eq(0) .click({ force: true });
     // Submit form
-    cy.get(".formSubmitBtn > .MuiButtonBase-root") .click();
+     cy.contains('button', /update/i).click({ force: true });
 
 
      // =============== Status change & Delete method ========================= //
+    cy.wait(1000)
+    cy.get('input[placeholder="Title"]', { timeout: 20000 })
+      .clear({ force: true }).type(UpdatedName, { force: true });
+    cy.contains('button', /Submit/i).click({ force: true });
     
-    cy.get("#styled-input").type(UpdatedName);
-    cy.get(".MuiGrid-root > .text-white").click(); // Click on submit button for search
 
-     cy.get('.cursor-pointer.font-medium') .click({ multiple: true,force: true });
-      cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
-      cy.contains('Status changed successfully')
+     cy.contains(/active/i) .click({ multiple: true,force: true });
+     cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
+     cy.contains('Status changed successfully')
 
-     cy.get('.cursor-pointer.font-medium') .click({ multiple: true,force: true });
-      cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
-      cy.contains('Status changed successfully')
+     cy.contains(/inactive/i) .click({ multiple: true,force: true });
+     cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
+     cy.contains('Status changed successfully')
 
     cy.get(":nth-child(1) > .MuiTableCell-paddingNone > .MuiBox-root > #long-button",).click({ force: true });
     cy.contains("Delete").click({ force: true });
     cy.get(".MuiDialogActions-root > .MuiButton-contained").click({force: true,});
-
   })
 })

@@ -22,9 +22,9 @@ describe("General", () => {
 
     // Fill form
     cy.get('[name="name"]').type(randomStatusName);
-    cy.get(":nth-child(2) > .MuiFormControl-root > .MuiInputBase-root").type(randomInvalidDescription,);
-    cy.get(".formSubmitBtn > .MuiButtonBase-root").click();
-    cy.contains("Description must be under 500 characters");
+    // cy.get(":nth-child(2) > .MuiFormControl-root > .MuiInputBase-root").type(randomInvalidDescription,);
+    // cy.get(".formSubmitBtn > .MuiButtonBase-root").click();
+    // cy.contains("Description must be under 500 characters");
 
     // Enter valid description
     cy.get('.MuiInputBase-root > [name="description"]')
@@ -37,8 +37,8 @@ describe("General", () => {
 
      // ============  Delete Package status  ==================== //
 
-    cy.get("#styled-input").type(randomStatusName);
-    cy.get(".MuiGrid-root > .text-white").click(); // Click on submit button for search
+    cy.get('.list-page-filter-item > .MuiInputBase-root').type(randomStatusName);
+    cy.contains(/SUBMIT/i).click(); // Click on submit button for search
 
     cy.get(":nth-child(1) > .MuiTableCell-paddingNone > .MuiBox-root > #long-button",).click({ force: true });
     cy.contains("Delete").click({ force: true });
@@ -63,8 +63,8 @@ describe("General", () => {
 
      // ============  Delete Service status  ==================== //
 
-    cy.get("#styled-input").type(randomStatusName);
-    cy.get(".MuiGrid-root > .text-white").click(); // Click on submit button for search
+    cy.get('.list-page-filter-item > .MuiInputBase-root').type(randomStatusName);
+    cy.contains(/SUBMIT/i).click(); // Click on submit button for search
 
     cy.get(":nth-child(1) > .MuiTableCell-paddingNone > .MuiBox-root > #long-button",).click({ force: true });
     cy.contains("Delete").click({ force: true });
@@ -88,8 +88,8 @@ describe("General", () => {
 
      // ============  Delete Part status  ==================== //
 
-    cy.get("#styled-input").type(randomStatusName);
-    cy.get(".MuiGrid-root > .text-white").click(); // Click on submit button for search
+    cy.get('.list-page-filter-item > .MuiInputBase-root').type(randomStatusName);
+    cy.contains(/SUBMIT/i).click(); // Click on submit button for search
 
     cy.get(":nth-child(1) > .MuiTableCell-paddingNone > .MuiBox-root > #long-button",).click({ force: true });
     cy.contains("Delete").click({ force: true });

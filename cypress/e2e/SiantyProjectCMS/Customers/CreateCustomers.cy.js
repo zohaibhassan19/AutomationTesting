@@ -1,9 +1,10 @@
 describe("Customers", () => {
 
   // Creating Random data
-  const randomName = Array.from({ length: 4 }, () =>String.fromCharCode(65 + Math.floor(Math.random() * 26)),).join("");
+  const randomName = `NewCustomer${Array.from({ length: 3 }, () => String.fromCharCode(65 + Math.floor(Math.random() * 26))).join("")}`;
   const randomCompanyName = Array.from({ length: 4 }, () =>String.fromCharCode(65 + Math.floor(Math.random() * 26)),).join("");
   const randomArabicName = Array.from({ length: 4 }, () =>String.fromCharCode(0x0621 + Math.floor(Math.random() * 28)),).join("");
+  const randomArabicName1 = Array.from({ length: 4 }, () =>String.fromCharCode(0x0621 + Math.floor(Math.random() * 28)),).join("");
   const randomCompanyArabicName = Array.from({ length: 6 }, () =>String.fromCharCode(0x0621 + Math.floor(Math.random() * 28)),).join("");
   const randomEmail = `test_${Math.random().toString(36).substring(2, 3)}@gmail.com`;
   const randomCompanyEmail = `test_${Math.random().toString(36).substring(2, 3)}@gmail.com`;
@@ -41,26 +42,37 @@ describe("Customers", () => {
     cy.get(".PrivateSwitchBase-input").uncheck();
 
     // Submit Form
-    cy.get(".formSubmitBtn > .MuiButtonBase-root").click();
+    cy.contains(/SUBMIT/i).click(); // Click on submit button for search.click();
 
-    // Delete method
-    cy.get("#styled-input").type(randomName);
-    cy.get(".MuiGrid-root > .text-white").click(); // Click on submit button for search
+    // ==================== Edit Form ======================== //
+     
+    cy.get('input[placeholder="Name"]').type(randomName);
+    cy.contains(/SUBMIT/i).click() // Click on submit button for search
+    cy.get('.MuiTableBody-root > :nth-child(1) > :nth-child(2)') .click({ multiple: true,force: true });
+    cy.get('[name="secondaryName"]').type(randomArabicName1);
+    cy.contains(/^UPDATE$/i).click();
+    cy.wait(1000)
+    cy.contains(/yes/i).click();
+    cy.wait(1000)
+    cy.contains(/back/i).click();
 
-    cy.get('.cursor-pointer.font-medium') .click({ multiple: true,force: true });
-      cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
-      cy.contains('Status changed successfully')
+    // =================== Search / status / Delete method ==================== //
 
-     cy.get('.cursor-pointer.font-medium') .click({ multiple: true,force: true });
-      cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
-      cy.contains('Status changed successfully')
+    cy.get('input[placeholder="Name"]').type(randomName);
+    cy.contains(/SUBMIT/i).click(); // Click on submit button for search
 
-    cy.get(":nth-child(1) > .MuiTableCell-paddingNone > .MuiBox-root > #long-button").click({ force: true });
+     cy.contains(/active/i) .click({ multiple: true,force: true });
+     cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
+     cy.contains('Status changed successfully')
+
+     cy.contains(/inactive/i) .click({ multiple: true,force: true });
+     cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
+     cy.contains('Status changed successfully')
+
+    cy.get(":nth-child(1) > .MuiTableCell-paddingNone > .MuiBox-root > #long-button",).click({ force: true });
     cy.contains("Delete").click({ force: true });
-    cy.get(".MuiDialogActions-root > .MuiButton-contained").click({
-      force: true,
-    });
-  });
+    cy.get(".MuiDialogActions-root > .MuiButton-contained").click({force: true,});
+  })
 
   // ================================================================================================================= //
 
@@ -114,31 +126,69 @@ describe("Customers", () => {
 
     cy.get(".PrivateSwitchBase-input").check();
 
-    cy.get('[name="username"]').type(randomEmail);
+    cy.get('[name="username"]').type(randomCompanyEmail);
     cy.get('[name="password"]').type(password);
     cy.get('[name="confirmPassword"]').type(password);
     cy.get(".PrivateSwitchBase-input").uncheck();
 
     // Submit Form
-    cy.get(".formSubmitBtn > .MuiButtonBase-root").click();
+    cy.contains(/SUBMIT/i).click(); // Click on submit button for search
 
-    // Status change & Delete method
-    cy.get("#styled-input").type(randomName);
-    cy.get(".MuiGrid-root > .text-white").click(); // Click on submit button for search
+    // ==================== Edit Form ======================== //
+     
+    cy.get('input[placeholder="Name"]').type(randomName);
+    cy.contains(/SUBMIT/i).click() // Click on submit button for search
+    cy.get('.MuiTableBody-root > :nth-child(1) > :nth-child(2)') .click({ multiple: true,force: true });
+    cy.get('[name="secondaryName"]').type(randomArabicName1);
+    cy.contains(/^UPDATE$/i).click();
+    cy.wait(1000)
+    cy.contains(/yes/i).click();
+    cy.wait(1000)
+    cy.contains(/back/i).click();
 
-     cy.get('.text-green-500.cursor-pointer') .click({ multiple: true,force: true });
-      cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
-      cy.contains('Status changed successfully')
+    // ======================= Status change & Delete method =========================== //
 
-     cy.get('.cursor-pointer.font-medium') .click({ multiple: true,force: true });
-      cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
-      cy.contains('Status changed successfully')
+    cy.get('input[placeholder="Name"]').type(randomName);
+    cy.contains(/SUBMIT/i).click(); // Click on submit button for search
+
+     cy.contains(/active/i) .click({ multiple: true,force: true });
+     cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
+     cy.contains('Status changed successfully')
+
+     cy.contains(/inactive/i) .click({ multiple: true,force: true });
+     cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
+     cy.contains('Status changed successfully')
 
     cy.get(":nth-child(1) > .MuiTableCell-paddingNone > .MuiBox-root > #long-button",).click({ force: true });
     cy.contains("Delete").click({ force: true });
     cy.get(".MuiDialogActions-root > .MuiButton-contained").click({force: true,});
   });
-})
+
+     // =================================================================================================//
+                      // Delete customer from listing
+
+  /* it("Delete Client", () => {
+    // Call login Function
+    cy.loginCMS();
+    cy.wait(400);
+
+    // Visit Create form
+    cy.contains("Customers").trigger("mouseover").click({ force: true });
+
+    cy.contains(".MuiListItemButton-root", "Customers List")
+      .trigger("mouseover").click({ force: true });
+
+    cy.get('[style="margin-right: 10px; min-width: 60px;"] > .MuiFormControl-root > .MuiInputBase-root > .MuiSelect-select').click()
+    cy.get('[data-value="500"]') .click()
+
+   for (let i = 1; i <= 1; i++) {
+    cy.get(`:nth-child(${i}) > .MuiTableCell-paddingNone > .MuiBox-root > #long-button`,{timeout:1500}).click({ force: true });
+    cy.contains("Delete").click({ force: true });
+    cy.get(".MuiDialogActions-root > .MuiButton-contained").click({ force: true });
+}
+   })*/
+ })
+
 
 
 

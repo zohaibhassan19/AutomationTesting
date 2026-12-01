@@ -27,6 +27,9 @@ describe("Customers", () => {
     cy.wait(2000);
 
     // Submit Form
-    cy.get(".formSubmitBtn > .MuiButtonBase-root").click();
+    cy.contains(/SUBMIT/i).click(); // Click on submit button for search
+
+    cy.contains (/Credit note created successfully/i).and('contain',/Please add at least one item/i)
+
   });
 });

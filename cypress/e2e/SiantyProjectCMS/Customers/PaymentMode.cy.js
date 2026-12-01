@@ -20,20 +20,32 @@ describe("Customers", () => {
     cy.get('[name="sortOrder"]').type(5);
 
     // Submit Form
-    cy.get(".formSubmitBtn > .MuiButtonBase-root").click();
+    cy.contains(/SUBMIT/i).click(); // Click on submit button for search
+
+    // ========================= Search ================================= //
+
+     // ==================== Edit Form ======================== //
+     
+    cy.get('input[placeholder="Title"]').type(randomTitle);
+    cy.contains(/SUBMIT/i).click() // Click on submit button for search
+    cy.get('.MuiTableBody-root > :nth-child(1) > :nth-child(2)') .click({ multiple: true,force: true });
+    cy.get('.MuiInputBase-root > [name="description"]').clear().type("UpdatedTest");
+    cy.contains(/^UPDATE$/i).click();
+    cy.wait(1000)
+    cy.contains(/Payment Mode updated successfully/i)
 
     // ========================= Status change & Delete method ============================== //
     
-    cy.get("#styled-input").type(randomTitle);
-    cy.get(".MuiGrid-root > .text-white").click(); // Click on submit button for search
+    cy.get('input[placeholder="Title"]').type(randomTitle);
+    cy.contains(/SUBMIT/i).click(); // Click on submit button for search
 
-     cy.get('.text-green-500.cursor-pointer') .click({ multiple: true,force: true });
-      cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
-      cy.contains('Status changed successfully')
+     cy.contains(/active/i) .click({ multiple: true,force: true });
+     cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
+     cy.contains('Status changed successfully')
 
-     cy.get('.cursor-pointer.font-medium') .click({ multiple: true,force: true });
-      cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
-      cy.contains('Status changed successfully')
+     cy.contains(/inactive/i) .click({ multiple: true,force: true });
+     cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
+     cy.contains('Status changed successfully')
 
     cy.get(":nth-child(1) > .MuiTableCell-paddingNone > .MuiBox-root > #long-button",).click({ force: true });
     cy.contains("Delete").click({ force: true });

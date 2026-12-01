@@ -17,27 +17,22 @@ describe("Suppliers", () => {
     // Fill form
 
     cy.contains("Suppliers *")
-      .closest(".commonSelect")
-      .find("input")
-      .first()
-      .click({ force: true });
-    cy.get('[class*="-option"]').eq(1).click({ force: true });
-    cy.contains("Stores *")
-      .closest(".commonSelect")
-      .find("input")
-      .first()
-      .click({ force: true });
+      .closest(".commonSelect").find("input")
+      .first().click({ force: true });
     cy.get('[class*="-option"]').eq(1).click({ force: true });
 
+    cy.contains("Stores *")
+      .closest(".commonSelect").find("input")
+      .first().click({ force: true });
+    cy.get('[class*="-option"]').eq(1).click({ force: true });
+    cy.wait(1000)
+
     // Parts Fields
-    cy.get(
-      ":nth-child(1) > :nth-child(1) > .MuiGrid-root > .gap-2 > .MuiButtonBase-root",
-    ).click({ multiple: true, force: true });
+    cy.contains(/add more items/i,).click({ multiple: true, force: true });
+
     cy.get('[name="stockReceiptItems.0.itemName"]')
-      .closest(".commonSelect")
-      .find("input")
-      .first()
-      .click({ force: true });
+      .closest(".commonSelect").find("input")
+      .first().click({ force: true });
     cy.get('[class*="-option"]').eq(0).click({ force: true });
 
     cy.get('[name="stockReceiptItems.0.quantity"]').type(5);
@@ -45,6 +40,18 @@ describe("Suppliers", () => {
     cy.get('[name="stockReceiptItems.0.discount"]').type(5);
 
     // Submit Form
-    cy.get(".hide-on-print > .flex > .primary").click();
+    cy.contains(/save as received/i).click();  // Click on submit button for search 
+    cy.wait(4000)
+     cy.contains(/authorize/i).click({ force: true });  // Click on submit button for search
+     cy.contains(/back/i,{timeout:1000}).click({ force: true });
+    
+    // Verify search
+    cy.get('tbody tr').eq(0).find('td').eq(0).invoke('text').then((text) => {
+      cy.get('input[placeholder="Stock Number"]').type(text);
+      cy.contains('button', /Submit/i).click({ force: true });
+
+    cy.contains('td', text.trim()).should('be.visible').invoke('css', 'background-color', 'yellow');
+
+});
   });
 });

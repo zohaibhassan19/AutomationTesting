@@ -56,11 +56,11 @@ describe("Items", () => {
       .click({ force: true });
     cy.contains("Package created successfully");
 
-      // ======================== Edit Model ================================= //
+      // ======================== Edit Package ================================= //
 
-    cy.get("#styled-input").type(randomName);
-     cy.get(".MuiGrid-root > .text-white").click(); // Click on submit button for search   
-     cy.get('.MuiTableBody-root > :nth-child(1) > :nth-child(2)') .click({ multiple: true,force: true });
+    cy.get('input[placeholder="Title"]').clear({ force: true }).type(randomName);
+    cy.contains(/SUBMIT/i).click(); ; // Click on submit button for search   
+    cy.get('.MuiTableBody-root > :nth-child(1) > :nth-child(2)') .click({ multiple: true,force: true });
 
      // Fill form
     cy.get('[name="packageCode"]') .clear() .type(UpdatedCode);
@@ -103,19 +103,29 @@ describe("Items", () => {
 
     // =============== Status change & Delete method ========================= //
     
-    cy.get("#styled-input",{timeout:1500}).type(UpdatedName);
-    cy.get(".MuiGrid-root > .text-white").click(); // Click on submit button for search
+    cy.get('input[placeholder="Title"]').clear({ force: true }).type(UpdatedName);
+    cy.contains(/SUBMIT/i).click(); // Click on submit button for search
 
-     cy.get('.cursor-pointer.font-medium') .click({ multiple: true,force: true });
-      cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
-      cy.contains('Status changed successfully')
+     cy.contains(/active/i) .click({ multiple: true,force: true });
+     cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
+     cy.contains('Status changed successfully')
 
-     cy.get('.cursor-pointer.font-medium') .click({ multiple: true,force: true });
-      cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
-      cy.contains('Status changed successfully')
+     cy.contains(/inactive/i) .click({ multiple: true,force: true });
+     cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
+     cy.contains('Status changed successfully')
 
     cy.get(":nth-child(1) > .MuiTableCell-paddingNone > .MuiBox-root > #long-button",).click({ force: true });
     cy.contains("Delete").click({ force: true });
     cy.get(".MuiDialogActions-root > .MuiButton-contained").click({force: true,});
+
+    // ======================  Verify other search filters =========================== //
+
+    cy.get('input[placeholder="Title"]').clear({ force: true })
+    cy.get('#demo-multiple-checkbox').click({ force: true });
+    
+     cy.get('li[data-value="packageCode"]').click({ force: true });
+     cy.get('input[placeholder="Package Code"]').clear({ force: true }).type("code12", { force: true });
+     cy.contains(/SUBMIT/i).click({ force: true }); // Click on submit button for search
+     cy.contains(/premium package/i,{timeout:1000})
   });
-});
+  });

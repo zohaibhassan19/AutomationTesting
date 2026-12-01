@@ -1,9 +1,7 @@
 describe("Business", () => {
 
-  const randomExpenseType = `Expense-${Array.from({ length: 2 }, () => String.fromCharCode(65 + Math.floor(Math.random() * 26))).join("")}`;
-  const randomArabicTitle = Array.from({ length: 6 }, () =>
-  String.fromCharCode(0x0621 + Math.floor(Math.random() * 28))).join("");
-
+  const randomExpenseType = `Expensetype-${Array.from({ length: 2 }, () => String.fromCharCode(65 + Math.floor(Math.random() * 26))).join("")}`;
+  const randomArabicTitle = Array.from({ length: 6 }, () =>String.fromCharCode(0x0621 + Math.floor(Math.random() * 28))).join("");
   it("Create Expense-type", () => {
     // Call login Function
     cy.loginCMS();
@@ -12,18 +10,26 @@ describe("Business", () => {
     cy.contains("Business Setup").trigger("mouseover").click({ force: true });
     cy.contains(".MuiListItemButton-root", "Expense Types")
       .trigger("mouseover").click({ force: true }); //
-    cy.get(".flex > div > .MuiButtonBase-root").click({ force: true });
+   cy.get(".flex > div > .MuiButtonBase-root").click({ force: true });
 
     // Fill form
     cy.get('[name="title"]').type(randomExpenseType);
     cy.get('[name="secondaryTitle"]').type(randomArabicTitle);
 
     // Submit Form
-    cy.get(".formSubmitBtn > .MuiButtonBase-root").click({ force: true });
+    cy.contains(/submit/i).click({ force: true });
+
+    // ----------------- Edit ---------------------------- //
+    
+    cy.get('.list-page-filter-item > .MuiInputBase-root').type(randomExpenseType);
+    cy.contains(/SUBMIT/i).click() // Click on submit button for search
+    cy.get('.MuiTableBody-root > :nth-child(1) > :nth-child(2)') .click({ multiple: true,force: true });
+    cy.get('[name="secondaryTitle"]').type(12);
+    cy.contains(/Update/i).click({ force: true });
 
     //  Delete method
-    cy.get("#styled-input").type(randomExpenseType);
-    cy.get(".MuiGrid-root > .text-white").click(); // Click on submit button for search
+    cy.get('.list-page-filter-item > .MuiInputBase-root').type(randomExpenseType);
+    cy.contains(/SUBMIT/i).click() // Click on submit button for search
 
     
 
@@ -31,6 +37,6 @@ describe("Business", () => {
     cy.contains("Delete").click({ force: true });
     cy.get(".MuiDialogActions-root > .MuiButton-contained").click({force: true,});
     cy.contains('Expense Type deleted successfully')
-    
+ 
   });
 });

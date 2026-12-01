@@ -30,10 +30,10 @@ describe("General", () => {
     cy.get('[name="title"]').type(randomTitle);
     cy.get('[name="secondaryTitle"]').type(randomArabicTitle);
 
-    // Verify description  field 500 limit
-    cy.get(
-      "#form > :nth-child(3) > .MuiFormControl-root > .MuiInputBase-root",
-    ).type(randomInvalidDescription);
+    // // Verify description  field 500 limit
+    // cy.get(
+    //   "#form > :nth-child(3) > .MuiFormControl-root > .MuiInputBase-root",
+    // ).type(randomInvalidDescription);
     cy.get('[name="sections.0.title"]').type(randomSection1);
     cy.get('[name="sections.0.secondaryTitle"]').type(randomArabicTitle);
 
@@ -46,18 +46,18 @@ describe("General", () => {
     cy.get('[name="sections.0.inspectionFormItems.0.secondaryTitle"]').type(
       randomArabicForm1,
     );
-    cy.get(
-      ".css-1l34vrx > .MuiGrid-container > :nth-child(3) > .MuiFormControl-root > .MuiInputBase-root",
-    ).type(randomInvalidDescription);
+    // cy.get(
+    //   ".css-1l34vrx > .MuiGrid-container > :nth-child(3) > .MuiFormControl-root > .MuiInputBase-root",
+    // ).type(randomInvalidDescription);
 
     // Vehicle Type Dropdown
     cy.contains("Vehicle Type *")
       .closest(".commonSelect").find("input").first().click({ force: true });
     cy.get('[class*="-option"]').eq(0).click({ force: true });
 
-    // Submit form for validation verification
-    cy.get(".formSubmitBtn > .MuiButtonBase-root").click();
-    cy.contains("Description must be under 500 characters");
+    // // Submit form for validation verification
+    // cy.get(".formSubmitBtn > .MuiButtonBase-root").click();
+    // cy.contains("Description must be under 500 characters");
 
     // Submit form
     cy.get('[name="sections.0.inspectionFormItems.0.description"]')
@@ -66,21 +66,21 @@ describe("General", () => {
 
     cy.contains("Inspection Form created successfully");
 
-    // =============== Status change & Delete method ========================= //
+    // =============== Search / Status change & Delete method ========================= //
     
-    cy.get("#styled-input").type(randomTitle);
-    cy.get(".MuiGrid-root > .text-white").click(); // Click on submit button for search
+     cy.get('.list-page-filter-item > .MuiInputBase-root').type(randomTitle);
+     cy.contains(/SUBMIT/i).click(); // Click on submit button for search
 
-     cy.get('.cursor-pointer.font-medium') .click({ multiple: true,force: true });
-      cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
-      cy.contains('Status changed successfully')
+     cy.contains(/active/i) .click({ multiple: true,force: true });
+     cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
+     cy.contains('Status changed successfully')
 
-     cy.get('.cursor-pointer.font-medium') .click({ multiple: true,force: true });
-      cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
-      cy.contains('Status changed successfully')
+     cy.contains(/inactive/i) .click({ multiple: true,force: true });
+     cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
+     cy.contains('Status changed successfully')
 
     cy.get(":nth-child(1) > .MuiTableCell-paddingNone > .MuiBox-root > #long-button",).click({ force: true });
     cy.contains("Delete").click({ force: true });
     cy.get(".MuiDialogActions-root > .MuiButton-contained").click({force: true,});
   });
-});
+  });

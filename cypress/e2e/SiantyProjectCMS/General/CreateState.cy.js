@@ -21,15 +21,28 @@ describe("General", () => {
     cy.get('[name="code"]').type(randomunitCode);
 
     // Submit Form
-    cy.get(".formSubmitBtn > .MuiButtonBase-root").click();
+     cy.contains('button',/SUBMIT/i).click();
+     
+
+     // ======================== Edit ========================= //
+    cy.get('.list-page-filter-item > .MuiInputBase-root').type(randomStateName);
+    cy.contains(/SUBMIT/i).click(); // Click on submit button for search
+    cy.get('tbody tr').eq(0).find('td').eq(0) .click({ multiple: true,force: true });
+
+    // Fill form
+    cy.get('[name="code"]').clear().type("randomunitCode");
+    // Submit Form
+    cy.contains('button',/update/i).click();
+    cy.contains('State updated successfully')
 
      // ================= Delete method ===================== //
 
-    cy.get("#styled-input").type(randomStateName);
-    cy.get(".MuiGrid-root > .text-white").click(); // Click on submit button for search
+    cy.get('.list-page-filter-item > .MuiInputBase-root').type(randomStateName);
+   cy.contains(/SUBMIT/i).click(); // Click on submit button for search
 
     cy.get(":nth-child(1) > .MuiTableCell-paddingNone > .MuiBox-root > #long-button",).click({ force: true });
     cy.contains("Delete").click({ force: true });
     cy.get(".MuiDialogActions-root > .MuiButton-contained").click({force: true,});
+    cy.contains('State deleted successfully')
   });
-});
+  });

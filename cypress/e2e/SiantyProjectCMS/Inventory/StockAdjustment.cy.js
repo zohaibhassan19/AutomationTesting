@@ -1,4 +1,4 @@
-describe("Stations", () => {
+describe("Inventory", () => {
 
   it("Create Stock Adjustment", () => {
     // Call login Function
@@ -30,7 +30,7 @@ describe("Stations", () => {
     cy.get('[class*="-option"]').eq(1).click({ force: true });
 
     // Submit form
-    cy.get('.primary').click();
-    cy.contains(' Stock Adjustment saved successfully ')
+    cy.contains('button', /Save/i).click({ force: true });
+    cy.contains(/Stock Adjustment saved successfully/i)
 })
 })

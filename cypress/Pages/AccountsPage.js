@@ -14,6 +14,10 @@ class AccountsPage {
   selectAccountType(type) {
     cy.get('[name="type"]').parent().click();
     cy.contains(type).click();
+
+     cy.contains("Payment Mode *")
+      .closest(".commonSelect").find("input").first().click({ force: true });
+    cy.get('[class*="-option"]').eq(1).click({ force: true });
   }
 
   fillAccountTitle(title) {
@@ -38,6 +42,8 @@ class AccountsPage {
 
   submitForm() {
     cy.get(".formSubmitBtn > .MuiButtonBase-root").click({ force: true });
+    cy.contains ("Account created successfully")
+    
   }
 }
 

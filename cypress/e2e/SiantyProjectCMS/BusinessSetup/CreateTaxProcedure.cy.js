@@ -17,8 +17,6 @@ describe("Business", () => {
     // Open dropdown
     cy.contains("Type *")
       .closest(".commonSelect").find("input").first().click();
-
-    // Select 3rd option
     cy.get('[class*="-option"]').eq(0).click();
     cy.get('[name="percentageValue"]').type(20);
 
@@ -28,14 +26,14 @@ describe("Business", () => {
 
 // =============== Status change & Delete method ========================= //
     
-    cy.get("#styled-input").type(randomPrcedureName);
-    cy.get(".MuiGrid-root > .text-white").click(); // Click on submit button for search
+    cy.get('.list-page-filter-item > .MuiInputBase-root').type(randomPrcedureName);
+    cy.contains(/SUBMIT/i).click() // Click on submit button for search // Click on submit button for search
 
-    cy.get('.cursor-pointer.font-medium') .click({ multiple: true,force: true });
+     cy.contains(/active/i) .click({ multiple: true,force: true });
      cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
      cy.contains('Status changed successfully')
 
-    cy.get('.cursor-pointer.font-medium') .click({ multiple: true,force: true });
+     cy.contains(/inactive/i) .click({ multiple: true,force: true });
      cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
      cy.contains('Status changed successfully')
 

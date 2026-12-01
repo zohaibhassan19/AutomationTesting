@@ -33,8 +33,8 @@ describe("Items", () => {
 
       // ======================== Edit Service Group ================================= //
 
-    cy.get("#styled-input").type(randomName);
-    cy.get(".MuiGrid-root > .text-white").click(); // Click on submit button for search   
+    cy.get('input[placeholder="Title"]').type(randomName);
+    cy.contains(/SUBMIT/i).click(); // Click on submit button for search
     cy.get('.MuiTableBody-root > .MuiTableRow-root > :nth-child(1)')  .click({ multiple: true,force: true });
 
      // Fill form
@@ -51,20 +51,21 @@ describe("Items", () => {
 
      // =============== Status change & Delete method ========================= //
     
-    cy.get("#styled-input").type(UpdatedName);
-    cy.get(".MuiGrid-root > .text-white").click(); // Click on submit button for search
+     cy.get('input[placeholder="Title"]').type(UpdatedName);
+     cy.contains(/SUBMIT/i).click(); // Click on submit button for search
 
-     cy.get('.cursor-pointer.font-medium') .click({ multiple: true,force: true });
-      cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
-      cy.contains('Status changed successfully')
+     cy.contains(/active/i) .click({ multiple: true,force: true });
+     cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
+     cy.contains('Status changed successfully')
 
-     cy.get('.cursor-pointer.font-medium') .click({ multiple: true,force: true });
-      cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
-      cy.contains('Status changed successfully')
+     cy.contains(/inactive/i) .click({ multiple: true,force: true });
+     cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
+     cy.contains('Status changed successfully')
 
     cy.get(":nth-child(1) > .MuiTableCell-paddingNone > .MuiBox-root > #long-button",).click({ force: true });
     cy.contains("Delete").click({ force: true });
     cy.get(".MuiDialogActions-root > .MuiButton-contained").click({force: true,});
     
   });
-});
+
+  });

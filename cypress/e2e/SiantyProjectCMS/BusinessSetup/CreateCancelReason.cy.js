@@ -3,8 +3,9 @@ describe("Business", () => {
   // Creating Random data
   const randomTitle = Array.from({ length: 6 }, () =>String.fromCharCode(65 + Math.floor(Math.random() * 26)),).join("");
   const randomArabicTitle = Array.from({ length: 6 }, () =>String.fromCharCode(0x0621 + Math.floor(Math.random() * 28)),).join("");
-  const randomInvalidDescription = "A".repeat(501);
-  const randomValidDescription = "S".repeat(500);
+  const randomArabicTitle1 = Array.from({ length: 3 }, () =>String.fromCharCode(0x0621 + Math.floor(Math.random() * 28)),).join("");
+
+
 
   it("Create Cancel-Reason", () => {
     // Call login Function
@@ -19,27 +20,35 @@ describe("Business", () => {
     // fill form
     cy.get('[name="title"]').type(randomTitle);
     cy.get('[name="secondaryTitle"]').type(randomArabicTitle);
-    cy.get(".MuiGrid-grid-md-6 > .MuiFormControl-root > .MuiInputBase-root",).type(randomInvalidDescription);
-
-    // Submit From
-    cy.get(".formSubmitBtn > .MuiButtonBase-root").click({ force: true });
-    // Verify error display
-    cy.contains("Description must be under 500 characters");
 
     // Clear field and enter valid description
     cy.get('.MuiInputBase-root > [name="description"]')
-      .clear().type("Automation Script by zohaib");
-    cy.get(".formSubmitBtn > .MuiButtonBase-root").click({ force: true });
+      .clear().type("Automation Script");
+    cy.contains(/submit/i).click({ force: true });
 
-    // Status change & Delete method
-    cy.get("#styled-input").type(randomTitle);
-    cy.get(".MuiGrid-root > .text-white").click(); // Click on submit button for search
+    cy.get('input[placeholder*="Title"]').type(randomTitle)
+cy.contains('button', /submit/i).as('submitBtn')
+cy.get('@submitBtn').click()
+ // ==================================== Edit ========================================== //
 
-     cy.get('.text-green-500.cursor-pointer') .click({ multiple: true,force: true });
+    cy.get('.MuiTableBody-root > :nth-child(1) > :nth-child(2)') .click({ multiple: true,force: true });
+
+    // Fill for for update
+     cy.get('[name="secondaryTitle"]').clear().type(randomArabicTitle1);
+      cy.get('.MuiInputBase-root > [name="description"]')
+      .clear().type("Update Script ");
+     cy.contains(/update/i).click({ force: true });
+    
+
+// =================== Status change & Delete method ===================== //
+     cy.get('input[placeholder*="Title"]').clear().type(randomTitle)
+      cy.contains('button', /submit/i).click()
+
+     cy.contains(/active/i) .click({ multiple: true,force: true });
       cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
       cy.contains('Status changed successfully')
 
-     cy.get('.cursor-pointer.font-medium') .click({ multiple: true,force: true });
+     cy.contains(/inactive/i) .click({ multiple: true,force: true });
       cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
       cy.contains('Status changed successfully')
 

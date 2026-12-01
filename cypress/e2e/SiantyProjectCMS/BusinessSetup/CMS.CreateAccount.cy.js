@@ -1,5 +1,5 @@
 // Page Object Model
-import AccountsPage from "../../pages/AccountsPage";
+import AccountsPage from "../../../Pages/AccountsPage";
 
 describe("Create Account", () => {
   // Random test data
@@ -10,7 +10,7 @@ describe("Create Account", () => {
   const randomIBAN ="AE" +Math.floor(Math.random() * 90 + 10) +Math.floor(Math.random() * 9000000000000000 + 1000000000000000);
   const randomAccountNumber = Math.floor(Math.random() * 9000000000 + 1000000000,).toString();
 
-  it.only("Create account( type = bank )", () => {
+  it("Create account( type = bank )", () => {
     // Login and navigate to accounts page
     cy.loginCMS();
     AccountsPage.visit();
@@ -30,7 +30,7 @@ describe("Create Account", () => {
     cy.wait(1000);
   });
 
-  it("Create account( type = Cash )", () => {
+  it.only("Create account( type = Cash )", () => {
     // Login and navigate to accounts page
     cy.loginCMS();
     AccountsPage.visit();

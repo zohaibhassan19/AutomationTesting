@@ -23,6 +23,7 @@ describe("General", () => {
 
     cy.contains(".MuiListItemButton-root", "Users")
       .trigger("mouseover").click({ force: true });
+      
     cy.get(".justify-between > .flex > div > .MuiButtonBase-root").click({force: true,});
 
     // Fill form
@@ -38,32 +39,47 @@ describe("General", () => {
 
     cy.contains("User's Type *")
       .closest(".commonSelect").find("input").first().click();
-      
-    // Shuffle array and pick new type everytime
-    const shuffleArray = (arr) => arr.sort(() => Math.random() - 0.5);
-    const indices = [0, 1, 2, 3, 4, 5, 6];
-    const shuffled = shuffleArray(indices);
-    const randomIndex = shuffled[0];
-    cy.get('[class*="-option"]').eq(randomIndex).click();
+    
+    cy.get('[class*="-option"]').eq(0).click();
+
+    cy.contains("Station *")
+      .closest(".commonSelect").find("input").first().click();
+    
+    cy.get('[class*="-option"]').eq(1).click();
 
     // Submit form
     cy.get(".formSubmitBtn > .MuiButtonBase-root").click();
 
     // =============== Status change & Delete method ========================= //
     
-    cy.get("#styled-input").type(randomName);
-    cy.get(".MuiGrid-root > .text-white").click(); // Click on submit button for search
+    cy.get('input[placeholder="Name"]').clear({ force: true }).type(randomName);
+    cy.contains(/SUBMIT/i).click(); // Click on submit button for search
 
-     cy.get('.cursor-pointer.font-medium') .click({ multiple: true,force: true });
-      cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
-      cy.contains('Status changed successfully')
 
-     cy.get('.cursor-pointer.font-medium') .click({ multiple: true,force: true });
-      cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
-      cy.contains('Status changed successfully')
+     cy.contains(/active/i) .click({ multiple: true,force: true });
+     cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
+     cy.contains('Status changed successfully')
 
-    cy.get(":nth-child(1) > .MuiTableCell-paddingNone > .MuiBox-root > #long-button",).click({ force: true });
-    cy.contains("Delete").click({ force: true });
-    cy.get(".MuiDialogActions-root > .MuiButton-contained").click({force: true,});
+     cy.contains(/inactive/i) .click({ multiple: true,force: true });
+     cy.get('.MuiDialogActions-root > .MuiButton-contained') .click({ multiple: true,force: true });
+     cy.contains('Status changed successfully')
+
+     cy.get(":nth-child(1) > .MuiTableCell-paddingNone > .MuiBox-root > #long-button",).click({ force: true });
+     cy.contains("Delete").click({ force: true });
+     cy.get(".MuiDialogActions-root > .MuiButton-contained").click({force: true,});
+
+     // =================== Check by changing filters to verify search ========================== //
+
+     cy.get('#demo-multiple-checkbox').click({ force: true });
+     // Click Email
+     cy.get('li[data-value="userName"]').click({ force: true });
+   
+      cy.get('input[placeholder="Name"]').clear({ force: true })
+      cy.get('input[placeholder="Email"]').type("Shehzad.admjfj4@email.com", { force: true });
+      cy.contains(/SUBMIT/i).click({ force: true }); // Click on submit button for search
+      cy.contains(/test/i,{ timeout: 2000 })
+    
   });
 });
+
+
