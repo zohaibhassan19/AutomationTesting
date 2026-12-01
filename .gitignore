@@ -1,0 +1,10 @@
+cypress.env.json
+
+/*
+!cypress/
+!README.md
+!.gitignore
+cypress/videos/
+cypress/screenshots/
+cypress/downloads/
+cypress/node_modules/
